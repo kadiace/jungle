@@ -14,6 +14,13 @@ public class rlacjfghks95_SAMController : rlacjfghks95_Combatant
     private rlacjfghks95_MissileController _activeMissile;
     private float _fireCooldownRemaining;
 
+    public string SaveId { get; private set; }
+
+    public void SetSaveId(string saveId)
+    {
+        SaveId = saveId;
+    }
+
     private void Awake()
     {
         SetHp(CurrentHp, MaxHp);

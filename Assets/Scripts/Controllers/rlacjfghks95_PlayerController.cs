@@ -58,6 +58,13 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         _weaponColliders = weapon.GetComponentsInChildren<Collider>();
     }
 
+    public void TeleportToSavedPosition(Vector3 position)
+    {
+        transform.position = position;
+        _rigidbody.linearVelocity = Vector3.zero;
+        _moveDirection = Vector3.zero;
+    }
+
     private void Update()
     {
         if (IsDead)

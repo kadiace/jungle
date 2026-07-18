@@ -8,6 +8,7 @@ public class rlacjfghks95_UI_Lobby : MonoBehaviour
 {
     public void OnClickNewGame()
     {
+        rlacjfghks95_Managers.Data.ResetGame();
         rlacjfghks95_Managers.Scene.Load(rlacjfghks95_Define.Scene.Game);
     }
 

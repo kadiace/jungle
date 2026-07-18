@@ -7,6 +7,7 @@ public class rlacjfghks95_UI_Menu : MonoBehaviour
 
     public void OnClickSaveGame()
     {
+        FindFirstObjectByType<rlacjfghks95_GameSceneContext>().SaveCurrentGameState();
         messageText.text = "Save Succeed!";
     }
 
@@ -19,6 +20,7 @@ public class rlacjfghks95_UI_Menu : MonoBehaviour
     public void OnClickResetGame()
     {
         Time.timeScale = 1f;
+        rlacjfghks95_Managers.Data.ResetGame();
         rlacjfghks95_Managers.Scene.ReloadCurrentScene();
     }
 

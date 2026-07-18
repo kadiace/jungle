@@ -18,6 +18,14 @@ public class rlacjfghks95_BossController : rlacjfghks95_Combatant
     private bool _wasLinkedSamBDead;
     private readonly HashSet<rlacjfghks95_ExplosionController> _targetDamagedExplosions = new();
 
+    public void SetLinkedSams(rlacjfghks95_SAMController samA, rlacjfghks95_SAMController samB)
+    {
+        linkedSamA = samA;
+        linkedSamB = samB;
+        _wasLinkedSamADead = linkedSamA != null && linkedSamA.IsDead;
+        _wasLinkedSamBDead = linkedSamB != null && linkedSamB.IsDead;
+    }
+
     private void Awake()
     {
         SetHp(BossMaxHp, BossMaxHp);

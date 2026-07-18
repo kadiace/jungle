@@ -6,6 +6,7 @@ public class rlacjfghks95_Managers : MonoBehaviour
 
     private readonly rlacjfghks95_ResourceManager _resourceManager = new();
     private readonly rlacjfghks95_PoolManager _poolManager = new();
+    private readonly rlacjfghks95_DataManager _dataManager = new();
     private readonly rlacjfghks95_InputManager _inputManager = new();
     private readonly rlacjfghks95_SceneManagerEx _sceneManager = new();
 
@@ -20,6 +21,7 @@ public class rlacjfghks95_Managers : MonoBehaviour
 
     public static rlacjfghks95_ResourceManager Resource => Instance._resourceManager;
     public static rlacjfghks95_PoolManager Pool => Instance._poolManager;
+    public static rlacjfghks95_DataManager Data => Instance._dataManager;
     public static rlacjfghks95_InputManager Input => Instance._inputManager;
     public static rlacjfghks95_SceneManagerEx Scene => Instance._sceneManager;
 
@@ -57,6 +59,7 @@ public class rlacjfghks95_Managers : MonoBehaviour
         _instance = this;
         DontDestroyOnLoad(gameObject);
         _poolManager.Init(transform);
+        _dataManager.Init();
         _inputManager.Init();
         _sceneManager.Init();
     }
