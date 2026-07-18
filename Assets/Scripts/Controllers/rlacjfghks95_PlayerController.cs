@@ -2,7 +2,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(CapsuleCollider))]
-public class rlacjfghks95_PlayerController : MonoBehaviour
+public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float jumpVelocity = 6f;
@@ -19,6 +19,7 @@ public class rlacjfghks95_PlayerController : MonoBehaviour
 
     private void Awake()
     {
+        SetHp(CurrentHp, MaxHp);
         _rigidbody = GetComponent<Rigidbody>();
         _collider = GetComponent<CapsuleCollider>();
         _rigidbody.freezeRotation = true;
