@@ -18,6 +18,8 @@ public class rlacjfghks95_ExplosionController : MonoBehaviour
     private float _targetScale;
     private int _damage;
 
+    public int Damage => _damage;
+
     public void Play(float chargeDuration)
     {
         float clampedCharge = Mathf.Clamp(chargeDuration, MinChargeDuration, MaxChargeDuration);

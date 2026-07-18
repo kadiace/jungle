@@ -3986,6 +3986,39 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 839005671}
   m_CullTransparentMesh: 1
+--- !u!1 &866178188
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 866178189}
+  m_Layer: 0
+  m_Name: Boss SAMs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &866178189
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 866178188}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 728460035}
+  - {fileID: 266415254}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &880810518
 GameObject:
   m_ObjectHideFlags: 0
@@ -4147,7 +4180,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1857433781}
+    m_TransformParent: {fileID: 866178189}
     m_Modifications:
     - target: {fileID: 6013316939895277011, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
       propertyPath: targetMinY
@@ -4206,6 +4239,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
+--- !u!114 &897785147 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6013316939895277011, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
+  m_PrefabInstance: {fileID: 897785146}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cb40578edc3460f8e6938ef27d8ef59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &921919772
 GameObject:
   m_ObjectHideFlags: 0
@@ -4312,7 +4356,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1857433781}
+    m_TransformParent: {fileID: 866178189}
     m_Modifications:
     - target: {fileID: 6013316939895277011, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
       propertyPath: targetMinY
@@ -4371,6 +4415,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
+--- !u!114 &935764379 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6013316939895277011, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
+  m_PrefabInstance: {fileID: 935764378}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cb40578edc3460f8e6938ef27d8ef59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1033274048
 GameObject:
   m_ObjectHideFlags: 0
@@ -6325,8 +6380,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::rlacjfghks95_GameSceneContext
   bossUi: {fileID: 1296313984}
   uiMenu: {fileID: 172538577}
-  clearUi: {fileID: 0}
-  gameOverUi: {fileID: 0}
+  clearUi: {fileID: 1081857071}
+  gameOverUi: {fileID: 1791865121}
   _player: {fileID: 1514457198}
   _boss: {fileID: 0}
   _cameraController: {fileID: 1290870549}
@@ -6930,8 +6985,6 @@ Transform:
   - {fileID: 1909451941}
   - {fileID: 558496600}
   - {fileID: 1034431699}
-  - {fileID: 728460035}
-  - {fileID: 266415254}
   - {fileID: 2056869318}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -8060,6 +8113,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Boss
       objectReference: {fileID: 0}
+    - target: {fileID: 8712453906123456789, guid: af1dfbdc0e1174a4499517ac3aa57308, type: 3}
+      propertyPath: linkedSamA
+      value: 
+      objectReference: {fileID: 935764379}
+    - target: {fileID: 8712453906123456789, guid: af1dfbdc0e1174a4499517ac3aa57308, type: 3}
+      propertyPath: linkedSamB
+      value: 
+      objectReference: {fileID: 897785147}
     - target: {fileID: 8943789494343745649, guid: af1dfbdc0e1174a4499517ac3aa57308, type: 3}
       propertyPath: m_LocalPosition.x
       value: -120
@@ -8492,33 +8553,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1485609160898343031, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 3793664581382094961, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 3815174110622591943, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.66
-      objectReference: {fileID: 0}
-    - target: {fileID: 5618649367469334206, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     - target: {fileID: 5863070678364883403, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 6485051612788822503, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 6630100314943956857, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
-      propertyPath: m_Height
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8413214163219429953, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8879,6 +8916,7 @@ SceneRoots:
   - {fileID: 5691949441291212650}
   - {fileID: 1356471338}
   - {fileID: 1857433781}
+  - {fileID: 866178189}
   - {fileID: 1748907895009198680}
   - {fileID: 1277715998}
   - {fileID: 1999999998887651846}

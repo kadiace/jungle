@@ -274,6 +274,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _currentHp: 30
   _maxHp: 30
+  linkedSamA: {fileID: 0}
+  linkedSamB: {fileID: 0}
 --- !u!1 &7567070691867670913
 GameObject:
   m_ObjectHideFlags: 0
