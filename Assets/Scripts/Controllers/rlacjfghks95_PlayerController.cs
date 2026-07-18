@@ -10,6 +10,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float jumpVelocity = 6f;
     [SerializeField] private float dashForce = 8f;
+    [SerializeField] private float dashUpwardForce = 1f;
     [SerializeField] private float dashCooldown = 0.35f;
     [SerializeField] private float groundCheckDistance = 0.12f;
     [SerializeField] private LayerMask groundMask = ~0;
@@ -112,7 +113,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         Vector3 dashDirection = _moveDirection.sqrMagnitude > 0.01f ? _moveDirection : transform.forward;
         dashDirection.y = 0f;
         dashDirection.Normalize();
-        _rigidbody.AddForce(dashDirection * dashForce, ForceMode.VelocityChange);
+        _rigidbody.AddForce(dashDirection * dashForce + Vector3.up * dashUpwardForce, ForceMode.VelocityChange);
         _dashCooldownRemaining = dashCooldown;
     }
 
