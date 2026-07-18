@@ -1,0 +1,16 @@
+using UnityEngine;
+
+public class rlacjfghks95_UI_Clear : MonoBehaviour
+{
+    public void OnClickRestartGame()
+    {
+        Time.timeScale = 1f;
+        rlacjfghks95_Managers.Scene.ReloadCurrentScene();
+    }
+
+    public void OnClickLeaveGame()
+    {
+        Time.timeScale = 1f;
+        rlacjfghks95_Managers.Scene.Load(rlacjfghks95_Define.Scene.Lobby);
+    }
+}
