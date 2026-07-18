@@ -10,6 +10,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
     [SerializeField] private float dashCooldown = 0.35f;
     [SerializeField] private float groundCheckDistance = 0.12f;
     [SerializeField] private LayerMask groundMask = ~0;
+    [SerializeField] private rlacjfghks95_CameraController cameraController;
 
     private Rigidbody _rigidbody;
     private CapsuleCollider _collider;
@@ -28,10 +29,10 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
     private void Update()
     {
         Vector2 move = rlacjfghks95_Managers.Input.ReadMove();
-        _moveDirection = new Vector3(move.x, 0f, move.y);
+        _moveDirection = cameraController.ReadMoveDirection(move);
 
-        if (_moveDirection.sqrMagnitude > 1f)
-            _moveDirection.Normalize();
+        if (_moveDirection.sqrMagnitude > 0.01f)
+            transform.rotation = Quaternion.LookRotation(_moveDirection, Vector3.up);
 
         if (rlacjfghks95_Managers.Input.WasJumpPressedThisFrame() && IsGrounded())
             Jump();

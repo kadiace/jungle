@@ -1,0 +1,77 @@
+using UnityEngine;
+
+public class rlacjfghks95_CameraController : MonoBehaviour
+{
+    [SerializeField] private Transform parentObject;
+    [SerializeField] private Transform rotationAxis;
+
+    private const float OrbitSensitivity = 0.15f;
+    private const float MinPitch = -30f;
+    private const float MaxPitch = 70f;
+
+    private float _yaw;
+    private float _pitch;
+    private float _distance;
+
+    public Quaternion AimRotation => Quaternion.Euler(_pitch, _yaw, 0f);
+
+    public Vector3 ForwardOnPlane
+    {
+        get
+        {
+            Vector3 forward = AimRotation * Vector3.forward;
+            forward.y = 0f;
+            return forward.normalized;
+        }
+    }
+
+    public Vector3 RightOnPlane
+    {
+        get
+        {
+            Vector3 right = AimRotation * Vector3.right;
+            right.y = 0f;
+            return right.normalized;
+        }
+    }
+
+    private void Start()
+    {
+        Vector3 offset = transform.position - parentObject.position;
+        _distance = offset.magnitude;
+
+        Vector3 angles = transform.eulerAngles;
+        _yaw = angles.y;
+        _pitch = NormalizePitch(angles.x);
+    }
+
+    private void LateUpdate()
+    {
+        Vector2 look = rlacjfghks95_Managers.Input.ReadLook();
+        _yaw += look.x * OrbitSensitivity;
+        _pitch = Mathf.Clamp(_pitch - look.y * OrbitSensitivity, MinPitch, MaxPitch);
+
+        Quaternion rotation = AimRotation;
+        transform.position = parentObject.position + rotation * new Vector3(0f, 0f, -_distance);
+        transform.rotation = rotation;
+        rotationAxis.rotation = rotation;
+    }
+
+    public Vector3 ReadMoveDirection(Vector2 move)
+    {
+        Vector3 direction = RightOnPlane * move.x + ForwardOnPlane * move.y;
+
+        if (direction.sqrMagnitude > 1f)
+            direction.Normalize();
+
+        return direction;
+    }
+
+    private float NormalizePitch(float pitch)
+    {
+        if (pitch > 180f)
+            pitch -= 360f;
+
+        return Mathf.Clamp(pitch, MinPitch, MaxPitch);
+    }
+}

@@ -41,6 +41,11 @@ public class rlacjfghks95_InputManager
         return _playerActions.Move.ReadValue<Vector2>();
     }
 
+    public Vector2 ReadLook()
+    {
+        return _playerActions.Look.ReadValue<Vector2>();
+    }
+
     public bool WasDashPressedThisFrame()
     {
         return _playerActions.Dash.WasPressedThisFrame();
