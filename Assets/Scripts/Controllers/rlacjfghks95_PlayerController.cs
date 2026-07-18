@@ -1,3 +1,5 @@
+using System.Collections;
+
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -11,11 +13,34 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
     [SerializeField] private float groundCheckDistance = 0.12f;
     [SerializeField] private LayerMask groundMask = ~0;
     [SerializeField] private rlacjfghks95_CameraController cameraController;
+    [SerializeField] private Transform rotationAxis;
+    [SerializeField] private Transform weapon;
+
+    private static readonly Vector3 DefaultWeaponPosition = new(0.66f, 0.2f, 0f);
+    private static readonly Vector3 DefaultWeaponRotation = new(90f, 0f, 0f);
+    private static readonly Vector3 AttackWeaponPosition = new(0f, 0f, 1.7f);
+    private static readonly Vector3 ChargeStartPosition = new(0f, 1.7f, 0f);
+    private static readonly Vector3 ChargeEndPosition = new(0f, 1.25f, 0f);
+    private static readonly Vector3 ChargeStartScale = new(1f, 1f, 1f);
+    private static readonly Vector3 ChargeEndScale = new(0.5f, 0.5f, 0.5f);
+    private static readonly Vector3 FirstSwingStartRotation = new(-30f, -30f, 0f);
+    private static readonly Vector3 FirstSwingEndRotation = new(10f, 30f, 0f);
+    private static readonly Vector3 SecondSwingStartRotation = new(0f, 60f, 0f);
+    private static readonly Vector3 SecondSwingEndRotation = new(0f, -40f, 0f);
+    private const float SwingSegmentDuration = 0.12f;
+    private const float WeaponHoldDuration = 1f;
+    private const float AttackCooldown = 0.5f;
+    private const float MaxChargeDuration = 3f;
+    private const float ShellSpeed = 16f;
 
     private Rigidbody _rigidbody;
     private CapsuleCollider _collider;
     private Vector3 _moveDirection;
     private float _dashCooldownRemaining;
+    private float _attackCooldownRemaining;
+    private float _chargeDuration;
+    private Transform _charge;
+    private Coroutine _swingRoutine;
     private readonly Collider[] _groundHits = new Collider[8];
 
     private void Awake()
@@ -40,8 +65,23 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         if (rlacjfghks95_Managers.Input.WasDashPressedThisFrame() && _dashCooldownRemaining <= 0f)
             Dash();
 
+        if (rlacjfghks95_Managers.Input.WasAttackPressedThisFrame() && _attackCooldownRemaining <= 0f)
+            StartSwingWeapon();
+
+        if (rlacjfghks95_Managers.Input.WasBazookaChargeStartedThisFrame())
+            StartBazookaCharge();
+
+        if (_charge != null && rlacjfghks95_Managers.Input.IsBazookaChargeHeld())
+            UpdateBazookaCharge();
+
+        if (_charge != null && rlacjfghks95_Managers.Input.WasBazookaChargeReleasedThisFrame())
+            FireBazooka();
+
         if (_dashCooldownRemaining > 0f)
             _dashCooldownRemaining -= Time.deltaTime;
+
+        if (_attackCooldownRemaining > 0f)
+            _attackCooldownRemaining -= Time.deltaTime;
     }
 
     private void FixedUpdate()
@@ -64,6 +104,104 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         dashDirection.Normalize();
         _rigidbody.AddForce(dashDirection * dashForce, ForceMode.VelocityChange);
         _dashCooldownRemaining = dashCooldown;
+    }
+
+    private void StartSwingWeapon()
+    {
+        if (_charge != null)
+            return;
+
+        if (_swingRoutine != null)
+            StopCoroutine(_swingRoutine);
+
+        _attackCooldownRemaining = AttackCooldown;
+        _swingRoutine = StartCoroutine(SwingWeapon());
+    }
+
+    private void StartBazookaCharge()
+    {
+        StopSwingWeapon();
+        weapon.localPosition = DefaultWeaponPosition;
+        weapon.localEulerAngles = DefaultWeaponRotation;
+        _chargeDuration = 0f;
+
+        if (_charge != null)
+            rlacjfghks95_Managers.Resource.Destroy(_charge.gameObject);
+
+        GameObject chargeObject = rlacjfghks95_Managers.Resource.Instantiate("Prefabs/Charge", weapon);
+        _charge = chargeObject.transform;
+        _charge.localPosition = ChargeStartPosition;
+        _charge.localRotation = Quaternion.identity;
+        _charge.localScale = Vector3.zero;
+    }
+
+    private void UpdateBazookaCharge()
+    {
+        _chargeDuration = Mathf.Min(_chargeDuration + Time.deltaTime, MaxChargeDuration);
+        float chargeRatio = _chargeDuration / MaxChargeDuration;
+        _charge.localPosition = Vector3.Lerp(ChargeStartPosition, ChargeEndPosition, chargeRatio);
+        _charge.localScale = Vector3.Lerp(ChargeStartScale, ChargeEndScale, chargeRatio);
+    }
+
+    private void FireBazooka()
+    {
+        Vector3 fireDirection = weapon.up;
+        Vector3 firePosition = weapon.position + fireDirection * 1.7f;
+
+        rlacjfghks95_Managers.Resource.Destroy(_charge.gameObject);
+        _charge = null;
+        _chargeDuration = 0f;
+
+        GameObject shellObject = rlacjfghks95_Managers.Resource.Instantiate("Prefabs/Shell");
+        shellObject.transform.SetPositionAndRotation(firePosition, Quaternion.LookRotation(fireDirection, Vector3.up));
+        shellObject.GetComponent<rlacjfghks95_ShellProjectile>().Launch(fireDirection, ShellSpeed);
+    }
+
+    private void StopSwingWeapon()
+    {
+        if (_swingRoutine == null)
+            return;
+
+        StopCoroutine(_swingRoutine);
+        _swingRoutine = null;
+        cameraController.SetRotationAxisFollowEnabled(true);
+    }
+
+    private IEnumerator SwingWeapon()
+    {
+        cameraController.SetRotationAxisFollowEnabled(false);
+        weapon.localPosition = AttackWeaponPosition;
+        weapon.localEulerAngles = DefaultWeaponRotation;
+
+        if (Random.value < 0.5f)
+            yield return RotateAxis(FirstSwingStartRotation, FirstSwingEndRotation);
+        else
+            yield return RotateAxis(SecondSwingStartRotation, SecondSwingEndRotation);
+
+        weapon.localEulerAngles = DefaultWeaponRotation;
+
+        yield return new WaitForSeconds(WeaponHoldDuration);
+
+        weapon.localPosition = DefaultWeaponPosition;
+        weapon.localEulerAngles = DefaultWeaponRotation;
+        cameraController.SetRotationAxisFollowEnabled(true);
+        _swingRoutine = null;
+    }
+
+    private IEnumerator RotateAxis(Vector3 fromRotation, Vector3 toRotation)
+    {
+        float elapsed = 0f;
+        Quaternion from = Quaternion.Euler(fromRotation);
+        Quaternion to = Quaternion.Euler(toRotation);
+
+        while (elapsed < SwingSegmentDuration)
+        {
+            elapsed += Time.deltaTime;
+            rotationAxis.localRotation = Quaternion.Slerp(from, to, elapsed / SwingSegmentDuration);
+            yield return null;
+        }
+
+        rotationAxis.localRotation = to;
     }
 
     private bool IsGrounded()

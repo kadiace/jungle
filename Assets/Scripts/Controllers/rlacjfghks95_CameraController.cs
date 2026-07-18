@@ -12,6 +12,7 @@ public class rlacjfghks95_CameraController : MonoBehaviour
     private float _yaw;
     private float _pitch;
     private float _distance;
+    private bool _isRotationAxisFollowEnabled = true;
 
     public Quaternion AimRotation => Quaternion.Euler(_pitch, _yaw, 0f);
 
@@ -54,7 +55,17 @@ public class rlacjfghks95_CameraController : MonoBehaviour
         Quaternion rotation = AimRotation;
         transform.position = parentObject.position + rotation * new Vector3(0f, 0f, -_distance);
         transform.rotation = rotation;
-        rotationAxis.rotation = rotation;
+
+        if (_isRotationAxisFollowEnabled)
+            rotationAxis.rotation = rotation;
+    }
+
+    public void SetRotationAxisFollowEnabled(bool isEnabled)
+    {
+        _isRotationAxisFollowEnabled = isEnabled;
+
+        if (isEnabled)
+            rotationAxis.rotation = AimRotation;
     }
 
     public Vector3 ReadMoveDirection(Vector2 move)

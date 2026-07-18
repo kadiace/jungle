@@ -61,6 +61,21 @@ public class rlacjfghks95_InputManager
         return _playerActions.Attack.WasPressedThisFrame();
     }
 
+    public bool WasBazookaChargeStartedThisFrame()
+    {
+        return _playerActions.Action.WasPressedThisFrame();
+    }
+
+    public bool IsBazookaChargeHeld()
+    {
+        return _playerActions.Action.IsPressed();
+    }
+
+    public bool WasBazookaChargeReleasedThisFrame()
+    {
+        return _playerActions.Action.WasReleasedThisFrame();
+    }
+
     public bool WasActionPressedThisFrame()
     {
         return _playerActions.Action.WasPressedThisFrame();

@@ -354,6 +354,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   cameraController: {fileID: 4284554425936860672}
+  rotationAxis: {fileID: 2569999701380921979}
+  weapon: {fileID: 3815174110622591943}
 --- !u!1001 &1346349617430767907
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -536,7 +538,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 389016317070000323, guid: 9bcfe0c8fc07afb41935d890a1ad19cf, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.659
+      value: 0.66
       objectReference: {fileID: 0}
     - target: {fileID: 389016317070000323, guid: 9bcfe0c8fc07afb41935d890a1ad19cf, type: 3}
       propertyPath: m_LocalPosition.y
