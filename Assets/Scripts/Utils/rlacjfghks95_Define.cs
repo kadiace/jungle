@@ -10,7 +10,7 @@ public class rlacjfghks95_Define
     public enum Scene
     {
         Unknown,
-        Menu,
+        Lobby,
         Game,
     }
 

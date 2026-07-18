@@ -12,21 +12,23 @@ public class rlacjfghks95_UI_Menu : MonoBehaviour
 
     public void OnClickLeaveGame()
     {
-        rlacjfghks95_Managers.Scene.Load(rlacjfghks95_Define.Scene.Menu);
+        Time.timeScale = 1f;
+        rlacjfghks95_Managers.Scene.Load(rlacjfghks95_Define.Scene.Lobby);
     }
 
     public void OnClickResetGame()
     {
+        Time.timeScale = 1f;
         rlacjfghks95_Managers.Scene.ReloadCurrentScene();
     }
 
     public void OnClickControls()
     {
-        messageText.text = "WASD: 이동\nMouse: 시점 전환\nSpace: 점프\nShift: 대시\nLeft Click: 공격\nRight Click: 바주카 충전/발사";
+        messageText.text = "WASD: Move\nMouse: Look Around\nSpace: Jump\nShift: Dash\nLeft Click: Melee Attack\nRight Click: Charge/Fire Bazooka";
     }
 
     public void OnClickTips()
     {
-        messageText.text = "Tips\n적의 공격을 피하면서 SAM과 보스를 처치하세요.\n보스 구역에 진입하면 카메라가 멀어지고 보스 HP가 표시됩니다.";
+        messageText.text = "TIP:\n Nearby bazooka explosions can give you a burst of acceleration.\nDestroy the defenses surrounding the boss to gain the upper hand.";
     }
 }

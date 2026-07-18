@@ -8,13 +8,13 @@ public class rlacjfghks95_InputManager
     private InputActions _actions;
     private InputActions.PlayerActions _playerActions;
 
-    public rlacjfghks95_Define.InputMode Mode { get; private set; } = rlacjfghks95_Define.InputMode.Player;
+    public rlacjfghks95_Define.InputMode Mode { get; private set; } = rlacjfghks95_Define.InputMode.UI;
 
     public void Init()
     {
         _actions = new InputActions();
         _playerActions = _actions.Player;
-        SetMode(rlacjfghks95_Define.InputMode.Player);
+        SetMode(rlacjfghks95_Define.InputMode.UI);
     }
 
     public void SetMode(rlacjfghks95_Define.InputMode mode)
