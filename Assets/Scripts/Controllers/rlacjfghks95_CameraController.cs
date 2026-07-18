@@ -11,11 +11,15 @@ public class rlacjfghks95_CameraController : MonoBehaviour
     private const int WallLayer = 6;
     private const float CollisionRadius = 0.25f;
     private const float WallPadding = 0.1f;
+    private const float DistanceLerpSpeed = 2f;
 
     private float _yaw;
     private float _pitch;
-    private float _distance;
+    private float _distance = 10f;
+    private float _targetDistance = 10f;
     private bool _isRotationAxisFollowEnabled = true;
+
+    public float Distance { get { return _distance; } set { _distance = value; _targetDistance = value; } }
 
     public Quaternion AimRotation => Quaternion.Euler(_pitch, _yaw, 0f);
 
@@ -41,9 +45,6 @@ public class rlacjfghks95_CameraController : MonoBehaviour
 
     private void Start()
     {
-        Vector3 offset = transform.position - parentObject.position;
-        _distance = offset.magnitude;
-
         Vector3 angles = transform.eulerAngles;
         _yaw = angles.y;
         _pitch = NormalizePitch(angles.x);
@@ -54,6 +55,7 @@ public class rlacjfghks95_CameraController : MonoBehaviour
         Vector2 look = rlacjfghks95_Managers.Input.ReadLook();
         _yaw += look.x * OrbitSensitivity;
         _pitch = Mathf.Clamp(_pitch - look.y * OrbitSensitivity, MinPitch, MaxPitch);
+        _distance = Mathf.Lerp(_distance, _targetDistance, DistanceLerpSpeed * Time.deltaTime);
 
         Quaternion rotation = AimRotation;
         Vector3 targetPosition = parentObject.position;
@@ -72,6 +74,11 @@ public class rlacjfghks95_CameraController : MonoBehaviour
 
         if (isEnabled)
             rotationAxis.rotation = AimRotation;
+    }
+
+    public void SetTargetDistance(float distance)
+    {
+        _targetDistance = distance;
     }
 
     public Vector3 ReadMoveDirection(Vector2 move)
