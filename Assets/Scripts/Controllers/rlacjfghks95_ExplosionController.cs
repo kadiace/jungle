@@ -13,7 +13,7 @@ public class rlacjfghks95_ExplosionController : MonoBehaviour
     private const float MaxScale = 10f;
 
     private readonly HashSet<Collider> _affectedColliders = new();
-    private readonly HashSet<rlacjfghks95_EnemyController> _damagedEnemies = new();
+    private readonly HashSet<rlacjfghks95_Combatant> _damagedCombatants = new();
     private float _elapsed;
     private float _targetScale;
     private int _damage;
@@ -51,9 +51,9 @@ public class rlacjfghks95_ExplosionController : MonoBehaviour
         if (!_affectedColliders.Add(other))
             return;
 
-        rlacjfghks95_EnemyController enemy = other.GetComponentInParent<rlacjfghks95_EnemyController>();
-        if (enemy != null && _damagedEnemies.Add(enemy))
-            enemy.TakeDamage(_damage);
+        rlacjfghks95_Combatant combatant = other.GetComponentInParent<rlacjfghks95_Combatant>();
+        if (combatant != null && combatant.GetComponent<rlacjfghks95_PlayerController>() == null && _damagedCombatants.Add(combatant))
+            combatant.TakeDamage(_damage);
 
         if (!other.attachedRigidbody || other.attachedRigidbody.isKinematic)
             return;

@@ -7,7 +7,7 @@ public class rlacjfghks95_EnemyController : rlacjfghks95_Combatant
     [SerializeField] private float detectionRange = 15f;
     [SerializeField] private float attackRange = 5f;
     [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float fireCooldown = 1f;
+    [SerializeField] private float fireCooldown = 3f;
     [SerializeField] private float bulletSpawnOffset = 1.2f;
     [SerializeField] private float bulletSpawnHeight = 0.5f;
 

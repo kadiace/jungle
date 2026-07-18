@@ -42,7 +42,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
     private Transform _charge;
     private Coroutine _swingRoutine;
     private Collider[] _weaponColliders;
-    private readonly HashSet<rlacjfghks95_EnemyController> _swingDamagedEnemies = new();
+    private readonly HashSet<rlacjfghks95_Combatant> _swingDamagedCombatants = new();
     private readonly Collider[] _groundHits = new Collider[8];
     private readonly Collider[] _weaponHitHits = new Collider[16];
 
@@ -177,7 +177,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         cameraController.SetRotationAxisFollowEnabled(false);
         weapon.localPosition = AttackWeaponPosition;
         weapon.localEulerAngles = DefaultWeaponRotation;
-        _swingDamagedEnemies.Clear();
+        _swingDamagedCombatants.Clear();
 
         if (Random.value < 0.5f)
             yield return RotateAxis(FirstSwingStartRotation, FirstSwingEndRotation);
@@ -217,17 +217,17 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         foreach (Collider weaponCollider in _weaponColliders)
         {
             Bounds bounds = weaponCollider.bounds;
-            int hitCount = Physics.OverlapBoxNonAlloc(bounds.center, bounds.extents, _weaponHitHits, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
+            int hitCount = Physics.OverlapBoxNonAlloc(bounds.center, bounds.extents, _weaponHitHits, Quaternion.identity, ~0, QueryTriggerInteraction.Collide);
             for (int i = 0; i < hitCount; i++)
             {
-                rlacjfghks95_EnemyController enemy = _weaponHitHits[i].GetComponentInParent<rlacjfghks95_EnemyController>();
-                if (enemy == null)
+                rlacjfghks95_Combatant combatant = _weaponHitHits[i].GetComponentInParent<rlacjfghks95_Combatant>();
+                if (combatant == null || combatant == this)
                     continue;
 
-                if (!_swingDamagedEnemies.Add(enemy))
+                if (!_swingDamagedCombatants.Add(combatant))
                     continue;
 
-                enemy.TakeDamage(1);
+                combatant.TakeDamage(1);
             }
         }
     }

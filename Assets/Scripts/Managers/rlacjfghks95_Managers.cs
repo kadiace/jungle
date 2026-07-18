@@ -5,6 +5,7 @@ public class rlacjfghks95_Managers : MonoBehaviour
     private static rlacjfghks95_Managers _instance;
 
     private readonly rlacjfghks95_ResourceManager _resourceManager = new();
+    private readonly rlacjfghks95_PoolManager _poolManager = new();
     private readonly rlacjfghks95_InputManager _inputManager = new();
 
     private static rlacjfghks95_Managers Instance
@@ -17,7 +18,9 @@ public class rlacjfghks95_Managers : MonoBehaviour
     }
 
     public static rlacjfghks95_ResourceManager Resource => Instance._resourceManager;
+    public static rlacjfghks95_PoolManager Pool => Instance._poolManager;
     public static rlacjfghks95_InputManager Input => Instance._inputManager;
+
     public static void EnsureExists()
     {
         if (_instance != null)
@@ -51,6 +54,7 @@ public class rlacjfghks95_Managers : MonoBehaviour
 
         _instance = this;
         DontDestroyOnLoad(gameObject);
+        _poolManager.Init(transform);
         _inputManager.Init();
     }
 }

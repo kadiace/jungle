@@ -97,7 +97,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6f80f6a8c9b499d8d7decb754d64e51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _combatant: {fileID: 0}
+  _combatant: {fileID: 6013316939895277011}
   _faceCamera: 1
   _cellColor: {r: 0.8490566, g: 0, b: 0.036829058, a: 1}
 --- !u!1 &3192387842550785824
@@ -298,6 +298,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7529348683545669954}
+  - component: {fileID: 6013316939895277011}
   m_Layer: 0
   m_Name: SAM
   m_TagString: Untagged
@@ -323,6 +324,25 @@ Transform:
   - {fileID: 2450995545503470412}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6013316939895277011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7244317128406842574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cb40578edc3460f8e6938ef27d8ef59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _currentHp: 3
+  _maxHp: 3
+  launchPoint: {fileID: 321605343331529462}
+  detectionRange: 15
+  targetMinY: 20
+  fireCooldown: 1.5
+  missileSpawnOffset: 1.5
 --- !u!1 &7710361524278817942
 GameObject:
   m_ObjectHideFlags: 0

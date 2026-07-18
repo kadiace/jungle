@@ -594,10 +594,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SAM (2)
       objectReference: {fileID: 0}
-    - target: {fileID: 7244317128406842574, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7529348683545669954, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7
@@ -766,10 +762,6 @@ PrefabInstance:
     - target: {fileID: 7244317128406842574, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
       propertyPath: m_Name
       value: SAM (4)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7244317128406842574, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7529348683545669954, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
       propertyPath: m_LocalPosition.x
@@ -989,10 +981,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SAM (8)
       objectReference: {fileID: 0}
-    - target: {fileID: 7244317128406842574, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7529348683545669954, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
       propertyPath: m_LocalPosition.x
       value: -140
@@ -1049,10 +1037,6 @@ PrefabInstance:
     - target: {fileID: 7244317128406842574, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
       propertyPath: m_Name
       value: SAM (7)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7244317128406842574, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7529348683545669954, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1606,10 +1590,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SAM (6)
       objectReference: {fileID: 0}
-    - target: {fileID: 7244317128406842574, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7529348683545669954, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7
@@ -2008,10 +1988,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SAM (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 7244317128406842574, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7529348683545669954, guid: 7fde27c329ec9e4438343a2eb902c369, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7
@@ -2207,11 +2183,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8413214163219429953, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -7.26
       objectReference: {fileID: 0}
     - target: {fileID: 8413214163219429953, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 21
       objectReference: {fileID: 0}
     - target: {fileID: 8413214163219429953, guid: 3f49b25888a61ac47aa301f1f0a291b8, type: 3}
       propertyPath: m_LocalPosition.z
