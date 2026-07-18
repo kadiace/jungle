@@ -57,6 +57,9 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
 
     private void Update()
     {
+        if (IsDead)
+            return;
+
         Vector2 move = rlacjfghks95_Managers.Input.ReadMove();
         _moveDirection = cameraController.ReadMoveDirection(move);
 
@@ -90,6 +93,9 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
 
     private void FixedUpdate()
     {
+        if (IsDead)
+            return;
+
         Vector3 velocity = _rigidbody.linearVelocity;
         Vector3 horizontalVelocity = _moveDirection * moveSpeed;
         _rigidbody.linearVelocity = new Vector3(horizontalVelocity.x, velocity.y, horizontalVelocity.z);

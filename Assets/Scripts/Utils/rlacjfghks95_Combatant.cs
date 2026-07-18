@@ -7,6 +7,7 @@ public abstract class rlacjfghks95_Combatant : MonoBehaviour
 
     public int CurrentHp => _currentHp;
     public int MaxHp => _maxHp;
+    public bool IsDead => _currentHp == 0;
     public event System.Action<int, int> HpChanged;
 
     private bool _isDestroyScheduled;
@@ -15,15 +16,19 @@ public abstract class rlacjfghks95_Combatant : MonoBehaviour
     {
         _maxHp = Mathf.Max(0, maxHp);
         _currentHp = Mathf.Clamp(currentHp, 0, _maxHp);
+        _isDestroyScheduled = IsDead;
         HpChanged?.Invoke(_currentHp, _maxHp);
     }
 
     public void TakeDamage(int damage)
     {
+        if (IsDead)
+            return;
+
         _currentHp = Mathf.Max(0, _currentHp - damage);
         HpChanged?.Invoke(_currentHp, _maxHp);
 
-        if (_currentHp == 0 && !CompareTag("Player") && !_isDestroyScheduled)
+        if (IsDead && !_isDestroyScheduled)
         {
             _isDestroyScheduled = true;
             Invoke(nameof(DestroySelf), 1f);

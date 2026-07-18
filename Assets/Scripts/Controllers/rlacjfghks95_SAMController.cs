@@ -11,6 +11,7 @@ public class rlacjfghks95_SAMController : rlacjfghks95_Combatant
     [SerializeField] private float missileSpawnOffset = 1.5f;
 
     private rlacjfghks95_PlayerController _player;
+    private rlacjfghks95_MissileController _activeMissile;
     private float _fireCooldownRemaining;
 
     private void Awake()
@@ -21,26 +22,31 @@ public class rlacjfghks95_SAMController : rlacjfghks95_Combatant
 
     private void Update()
     {
+        if (IsDead)
+            return;
+
         if (_fireCooldownRemaining > 0f)
             _fireCooldownRemaining -= Time.deltaTime;
 
         if (_player == null)
             _player = FindFirstObjectByType<rlacjfghks95_PlayerController>();
 
-        if (_player == null || _fireCooldownRemaining > 0f)
+        if (_player == null || _activeMissile != null || _fireCooldownRemaining > 0f)
             return;
 
-        Debug.Log("Cool down");
         Vector3 targetPosition = _player.transform.position;
         if (targetPosition.y < targetMinY)
             return;
 
-        Debug.Log($"target y pass {targetPosition.y}");
         Vector3 toTarget = targetPosition - transform.position;
         if (toTarget.sqrMagnitude >= detectionRange * detectionRange)
             return;
 
-        Debug.Log($"target dist pass {toTarget.sqrMagnitude} > {detectionRange * detectionRange}");
+        Vector3 lookDirection = toTarget;
+        lookDirection.y = 0f;
+        if (lookDirection.sqrMagnitude > 0.01f)
+            transform.rotation = Quaternion.LookRotation(lookDirection.normalized, Vector3.up);
+
         Fire((targetPosition - launchPoint.position).normalized);
     }
 
@@ -49,6 +55,14 @@ public class rlacjfghks95_SAMController : rlacjfghks95_Combatant
         Vector3 firePosition = launchPoint.position + direction * missileSpawnOffset;
         GameObject missileObject = rlacjfghks95_Managers.Resource.Instantiate(MissilePrefabPath);
         missileObject.transform.SetPositionAndRotation(firePosition, Quaternion.LookRotation(direction, Vector3.up));
+        _activeMissile = missileObject.GetComponent<rlacjfghks95_MissileController>();
+        _activeMissile.SetOwner(this);
         _fireCooldownRemaining = fireCooldown;
+    }
+
+    public void ClearActiveMissile(rlacjfghks95_MissileController missile)
+    {
+        if (_activeMissile == missile)
+            _activeMissile = null;
     }
 }

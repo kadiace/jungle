@@ -2,18 +2,35 @@ using UnityEngine;
 
 public class rlacjfghks95_MissileController : rlacjfghks95_Combatant
 {
-    private const float Speed = 3f;
+    private const float Speed = 16f;
 
     private rlacjfghks95_PlayerController _target;
+    private rlacjfghks95_SAMController _owner;
+
+    public void SetOwner(rlacjfghks95_SAMController owner)
+    {
+        _owner = owner;
+    }
 
     private void OnEnable()
     {
-        SetHp(CurrentHp, MaxHp);
+        SetHp(MaxHp, MaxHp);
         _target = FindFirstObjectByType<rlacjfghks95_PlayerController>();
+    }
+
+    private void OnDisable()
+    {
+        if (_owner != null)
+            _owner.ClearActiveMissile(this);
+
+        _owner = null;
     }
 
     private void Update()
     {
+        if (IsDead)
+            return;
+
         if (_target == null)
             _target = FindFirstObjectByType<rlacjfghks95_PlayerController>();
 
@@ -28,6 +45,12 @@ public class rlacjfghks95_MissileController : rlacjfghks95_Combatant
 
     private void OnTriggerEnter(Collider other)
     {
+        if (IsDead)
+            return;
+
+        if (other.GetComponentInParent<rlacjfghks95_SAMController>() != null)
+            return;
+
         rlacjfghks95_PlayerController player = other.GetComponentInParent<rlacjfghks95_PlayerController>();
         if (player != null && other.transform == player.transform)
             player.TakeDamage(1);

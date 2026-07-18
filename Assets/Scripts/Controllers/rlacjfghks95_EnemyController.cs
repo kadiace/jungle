@@ -22,6 +22,9 @@ public class rlacjfghks95_EnemyController : rlacjfghks95_Combatant
 
     private void Update()
     {
+        if (IsDead)
+            return;
+
         if (_fireCooldownRemaining > 0f)
             _fireCooldownRemaining -= Time.deltaTime;
 
