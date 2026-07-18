@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 
 using UnityEngine;
 
@@ -31,7 +32,6 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
     private const float WeaponHoldDuration = 1f;
     private const float AttackCooldown = 0.5f;
     private const float MaxChargeDuration = 3f;
-    private const float ShellSpeed = 16f;
 
     private Rigidbody _rigidbody;
     private CapsuleCollider _collider;
@@ -41,7 +41,10 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
     private float _chargeDuration;
     private Transform _charge;
     private Coroutine _swingRoutine;
+    private Collider[] _weaponColliders;
+    private readonly HashSet<rlacjfghks95_EnemyController> _swingDamagedEnemies = new();
     private readonly Collider[] _groundHits = new Collider[8];
+    private readonly Collider[] _weaponHitHits = new Collider[16];
 
     private void Awake()
     {
@@ -49,6 +52,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         _rigidbody = GetComponent<Rigidbody>();
         _collider = GetComponent<CapsuleCollider>();
         _rigidbody.freezeRotation = true;
+        _weaponColliders = weapon.GetComponentsInChildren<Collider>();
     }
 
     private void Update()
@@ -147,6 +151,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
     {
         Vector3 fireDirection = weapon.up;
         Vector3 firePosition = weapon.position + fireDirection * 1.7f;
+        float chargeDuration = _chargeDuration;
 
         rlacjfghks95_Managers.Resource.Destroy(_charge.gameObject);
         _charge = null;
@@ -154,7 +159,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
 
         GameObject shellObject = rlacjfghks95_Managers.Resource.Instantiate("Prefabs/Shell");
         shellObject.transform.SetPositionAndRotation(firePosition, Quaternion.LookRotation(fireDirection, Vector3.up));
-        shellObject.GetComponent<rlacjfghks95_ShellProjectile>().Launch(fireDirection, ShellSpeed);
+        shellObject.GetComponent<rlacjfghks95_ShellController>().Launch(fireDirection, chargeDuration);
     }
 
     private void StopSwingWeapon()
@@ -172,6 +177,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         cameraController.SetRotationAxisFollowEnabled(false);
         weapon.localPosition = AttackWeaponPosition;
         weapon.localEulerAngles = DefaultWeaponRotation;
+        _swingDamagedEnemies.Clear();
 
         if (Random.value < 0.5f)
             yield return RotateAxis(FirstSwingStartRotation, FirstSwingEndRotation);
@@ -198,10 +204,32 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         {
             elapsed += Time.deltaTime;
             rotationAxis.localRotation = Quaternion.Slerp(from, to, elapsed / SwingSegmentDuration);
+            DamageSwingOverlaps();
             yield return null;
         }
 
         rotationAxis.localRotation = to;
+        DamageSwingOverlaps();
+    }
+
+    private void DamageSwingOverlaps()
+    {
+        foreach (Collider weaponCollider in _weaponColliders)
+        {
+            Bounds bounds = weaponCollider.bounds;
+            int hitCount = Physics.OverlapBoxNonAlloc(bounds.center, bounds.extents, _weaponHitHits, Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < hitCount; i++)
+            {
+                rlacjfghks95_EnemyController enemy = _weaponHitHits[i].GetComponentInParent<rlacjfghks95_EnemyController>();
+                if (enemy == null)
+                    continue;
+
+                if (!_swingDamagedEnemies.Add(enemy))
+                    continue;
+
+                enemy.TakeDamage(1);
+            }
+        }
     }
 
     private bool IsGrounded()

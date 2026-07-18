@@ -21,9 +21,20 @@ public class rlacjfghks95_UI_HPBar : MonoBehaviour
         CacheComponents();
     }
 
-    private void Start()
+    private void OnEnable()
     {
+        BindCombatant();
+        if (_combatant == null)
+            return;
+
+        _combatant.HpChanged += SetHp;
         SetHp(_combatant.CurrentHp, _combatant.MaxHp);
+    }
+
+    private void OnDisable()
+    {
+        if (_combatant != null)
+            _combatant.HpChanged -= SetHp;
     }
 
     private void LateUpdate()
@@ -48,6 +59,16 @@ public class rlacjfghks95_UI_HPBar : MonoBehaviour
     public void SetRatio(float ratio)
     {
         SetHp(Mathf.RoundToInt(Mathf.Clamp01(ratio) * _maxHp), _maxHp);
+    }
+
+    private void BindCombatant()
+    {
+        if (_combatant != null)
+            return;
+
+        _combatant = GetComponentInParent<rlacjfghks95_Combatant>();
+        if (_combatant == null)
+            Debug.LogError("[UI] UI_HPBar requires a parent Combatant.");
     }
 
     private void CacheComponents()
