@@ -8,6 +8,9 @@ public class rlacjfghks95_CameraController : MonoBehaviour
     private const float OrbitSensitivity = 0.15f;
     private const float MinPitch = -30f;
     private const float MaxPitch = 70f;
+    private const int WallLayer = 6;
+    private const float CollisionRadius = 0.25f;
+    private const float WallPadding = 0.1f;
 
     private float _yaw;
     private float _pitch;
@@ -53,7 +56,10 @@ public class rlacjfghks95_CameraController : MonoBehaviour
         _pitch = Mathf.Clamp(_pitch - look.y * OrbitSensitivity, MinPitch, MaxPitch);
 
         Quaternion rotation = AimRotation;
-        transform.position = parentObject.position + rotation * new Vector3(0f, 0f, -_distance);
+        Vector3 targetPosition = parentObject.position;
+        Vector3 cameraDirection = rotation * Vector3.back;
+        float cameraDistance = ResolveCameraDistance(targetPosition, cameraDirection);
+        transform.position = targetPosition + cameraDirection * cameraDistance;
         transform.rotation = rotation;
 
         if (_isRotationAxisFollowEnabled)
@@ -84,5 +90,14 @@ public class rlacjfghks95_CameraController : MonoBehaviour
             pitch -= 360f;
 
         return Mathf.Clamp(pitch, MinPitch, MaxPitch);
+    }
+
+    private float ResolveCameraDistance(Vector3 targetPosition, Vector3 cameraDirection)
+    {
+        int wallMask = 1 << WallLayer;
+        if (Physics.SphereCast(targetPosition, CollisionRadius, cameraDirection, out RaycastHit hit, _distance, wallMask, QueryTriggerInteraction.Ignore))
+            return Mathf.Max(0f, hit.distance - WallPadding);
+
+        return _distance;
     }
 }
