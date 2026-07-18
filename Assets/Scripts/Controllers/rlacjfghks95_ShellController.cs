@@ -28,7 +28,7 @@ public class rlacjfghks95_ShellController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") || other.CompareTag("Explosion"))
             return;
         GameObject explosionObject = rlacjfghks95_Managers.Resource.Instantiate("Prefabs/Explosion");
         explosionObject.transform.position = transform.position;
