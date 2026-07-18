@@ -7,4 +7,11 @@ public class rlacjfghks95_Define
         UI,
     }
 
+    public enum Scene
+    {
+        Unknown,
+        Menu,
+        Game,
+    }
+
 }

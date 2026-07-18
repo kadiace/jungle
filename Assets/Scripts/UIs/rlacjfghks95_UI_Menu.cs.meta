@@ -1,0 +1,131 @@
+fileFormatVersion: 2
+guid: 2f62ef6a1b9b4f04aa60d0fd03b64398
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+*** Update File: Assets/Scenes/Game.unity
+@@
+   m_Component:
+   - component: {fileID: 172538578}
++  - component: {fileID: 172538579}
+   m_Layer: 5
+   m_Name: UI_Menu
+@@
+   m_AnchoredPosition: {x: 0, y: 0}
+   m_SizeDelta: {x: 100, y: 100}
+   m_Pivot: {x: 0.5, y: 0.5}
++--- !u!114 &172538579
++MonoBehaviour:
++  m_ObjectHideFlags: 0
++  m_CorrespondingSourceObject: {fileID: 0}
++  m_PrefabInstance: {fileID: 0}
++  m_PrefabAsset: {fileID: 0}
++  m_GameObject: {fileID: 172538577}
++  m_Enabled: 1
++  m_EditorHideFlags: 0
++  m_Script: {fileID: 11500000, guid: 2f62ef6a1b9b4f04aa60d0fd03b64398, type: 3}
++  m_Name: 
++  m_EditorClassIdentifier: 
+ --- !u!1 &253701013
+ GameObject:
+@@
+   m_OnClick:
+     m_PersistentCalls:
+-      m_Calls: []
++      m_Calls:
++      - m_Target: {fileID: 172538579}
++        m_TargetAssemblyTypeName: rlacjfghks95_UI_Menu, Assembly-CSharp
++        m_MethodName: OnClickLeaveGame
++        m_Mode: 1
++        m_Arguments:
++          m_ObjectArgument: {fileID: 0}
++          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
++          m_IntArgument: 0
++          m_FloatArgument: 0
++          m_StringArgument: 
++          m_BoolArgument: 0
++        m_CallState: 2
+ --- !u!114 &35015206
+ MonoBehaviour:
+@@
+   m_OnClick:
+     m_PersistentCalls:
+-      m_Calls: []
++      m_Calls:
++      - m_Target: {fileID: 172538579}
++        m_TargetAssemblyTypeName: rlacjfghks95_UI_Menu, Assembly-CSharp
++        m_MethodName: OnClickTips
++        m_Mode: 1
++        m_Arguments:
++          m_ObjectArgument: {fileID: 0}
++          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
++          m_IntArgument: 0
++          m_FloatArgument: 0
++          m_StringArgument: 
++          m_BoolArgument: 0
++        m_CallState: 2
+ --- !u!114 &352849021
+ MonoBehaviour:
+@@
+   m_OnClick:
+     m_PersistentCalls:
+-      m_Calls: []
++      m_Calls:
++      - m_Target: {fileID: 172538579}
++        m_TargetAssemblyTypeName: rlacjfghks95_UI_Menu, Assembly-CSharp
++        m_MethodName: OnClickControls
++        m_Mode: 1
++        m_Arguments:
++          m_ObjectArgument: {fileID: 0}
++          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
++          m_IntArgument: 0
++          m_FloatArgument: 0
++          m_StringArgument: 
++          m_BoolArgument: 0
++        m_CallState: 2
+ --- !u!114 &491608343
+ MonoBehaviour:
+@@
+   m_OnClick:
+     m_PersistentCalls:
+-      m_Calls: []
++      m_Calls:
++      - m_Target: {fileID: 172538579}
++        m_TargetAssemblyTypeName: rlacjfghks95_UI_Menu, Assembly-CSharp
++        m_MethodName: OnClickResetGame
++        m_Mode: 1
++        m_Arguments:
++          m_ObjectArgument: {fileID: 0}
++          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
++          m_IntArgument: 0
++          m_FloatArgument: 0
++          m_StringArgument: 
++          m_BoolArgument: 0
++        m_CallState: 2
+ --- !u!114 &512870259
+ MonoBehaviour:
+@@
+   m_OnClick:
+     m_PersistentCalls:
+-      m_Calls: []
++      m_Calls:
++      - m_Target: {fileID: 172538579}
++        m_TargetAssemblyTypeName: rlacjfghks95_UI_Menu, Assembly-CSharp
++        m_MethodName: OnClickSaveGame
++        m_Mode: 1
++        m_Arguments:
++          m_ObjectArgument: {fileID: 0}
++          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
++          m_IntArgument: 0
++          m_FloatArgument: 0
++          m_StringArgument: 
++          m_BoolArgument: 0
++        m_CallState: 2
+ --- !u!114 &560107569
+ MonoBehaviour:
