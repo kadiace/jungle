@@ -6,8 +6,6 @@ public class rlacjfghks95_GameSceneContext : MonoBehaviour
 {
     private const float NormalCameraDistance = 10f;
     private const float BossCameraDistance = 20f;
-    private const string BossLinkedSamAId = "sam_004";
-    private const string BossLinkedSamBId = "sam_007";
 
     [SerializeField] private GameObject bossUi;
     [SerializeField] private GameObject uiMenu;
@@ -48,6 +46,7 @@ public class rlacjfghks95_GameSceneContext : MonoBehaviour
     {
         rlacjfghks95_GameSaveData data = rlacjfghks95_Managers.Data.LoadGame();
         data.playerPosition = _player.transform.position;
+        data.playerHp = _player.CurrentHp;
 
         Dictionary<string, rlacjfghks95_EnemyController> activeEnemies = new();
         foreach (rlacjfghks95_EnemyController enemyController in FindObjectsByType<rlacjfghks95_EnemyController>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
@@ -89,6 +88,7 @@ public class rlacjfghks95_GameSceneContext : MonoBehaviour
     {
         rlacjfghks95_GameSaveData data = rlacjfghks95_Managers.Data.LoadGame();
         _player.TeleportToSavedPosition(data.playerPosition);
+        _player.SetSavedHp(data.playerHp);
         PlaceSavedEnemies(data);
     }
 
@@ -106,7 +106,6 @@ public class rlacjfghks95_GameSceneContext : MonoBehaviour
             Destroy(sam.gameObject);
         }
 
-        Dictionary<string, rlacjfghks95_SAMController> spawnedSams = new();
         foreach (rlacjfghks95_EnemySaveData enemy in data.enemies)
         {
             if (enemy.removed)
@@ -120,15 +119,8 @@ public class rlacjfghks95_GameSceneContext : MonoBehaviour
                 enemyController.SetSaveId(enemy.id);
 
             if (enemyObject.TryGetComponent(out rlacjfghks95_SAMController sam))
-            {
                 sam.SetSaveId(enemy.id);
-                spawnedSams[enemy.id] = sam;
-            }
         }
-
-        spawnedSams.TryGetValue(BossLinkedSamAId, out rlacjfghks95_SAMController linkedSamA);
-        spawnedSams.TryGetValue(BossLinkedSamBId, out rlacjfghks95_SAMController linkedSamB);
-        _boss.SetLinkedSams(linkedSamA, linkedSamB);
     }
 
     private void Update()

@@ -1,5 +1,6 @@
 {
   "playerPosition": { "x": 0, "y": 1, "z": 0 },
+  "playerHp": 6,
   "enemies": [
     {
       "id": "sam_001",

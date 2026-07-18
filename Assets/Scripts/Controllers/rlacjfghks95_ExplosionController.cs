@@ -9,8 +9,8 @@ public class rlacjfghks95_ExplosionController : MonoBehaviour
     private const float ExpansionDuration = 0.5f;
     private const float MinChargeDuration = 0f;
     private const float MaxChargeDuration = 3f;
-    private const float MinScale = 5f;
-    private const float MaxScale = 10f;
+    private const float MinScale = 6f;
+    private const float MaxScale = 12f;
 
     private readonly HashSet<Collider> _affectedColliders = new();
     private readonly HashSet<rlacjfghks95_Combatant> _damagedCombatants = new();

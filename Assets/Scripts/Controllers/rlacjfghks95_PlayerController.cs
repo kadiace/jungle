@@ -65,6 +65,11 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         _moveDirection = Vector3.zero;
     }
 
+    public void SetSavedHp(int currentHp)
+    {
+        SetHp(currentHp, MaxHp);
+    }
+
     private void Update()
     {
         if (IsDead)
