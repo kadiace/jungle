@@ -12,6 +12,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
     [SerializeField] private float dashForce = 8f;
     [SerializeField] private float dashUpwardForce = 1f;
     [SerializeField] private float dashCooldown = 0.35f;
+    [SerializeField] private float fireCooldown = 1f;
     [SerializeField] private float groundCheckDistance = 0.12f;
     [SerializeField] private LayerMask groundMask = ~0;
     [SerializeField] private rlacjfghks95_CameraController cameraController;
@@ -39,6 +40,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
     private Vector3 _moveDirection;
     private float _dashCooldownRemaining;
     private float _attackCooldownRemaining;
+    private float _fireCooldownRemaining;
     private float _chargeDuration;
     private Transform _charge;
     private Coroutine _swingRoutine;
@@ -76,7 +78,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         if (rlacjfghks95_Managers.Input.WasAttackPressedThisFrame() && _attackCooldownRemaining <= 0f)
             StartSwingWeapon();
 
-        if (rlacjfghks95_Managers.Input.WasBazookaChargeStartedThisFrame())
+        if (rlacjfghks95_Managers.Input.WasBazookaChargeStartedThisFrame() && _fireCooldownRemaining <= 0f)
             StartBazookaCharge();
 
         if (_charge != null && rlacjfghks95_Managers.Input.IsBazookaChargeHeld())
@@ -90,6 +92,9 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
 
         if (_attackCooldownRemaining > 0f)
             _attackCooldownRemaining -= Time.deltaTime;
+
+        if (_fireCooldownRemaining > 0f)
+            _fireCooldownRemaining -= Time.deltaTime;
     }
 
     private void FixedUpdate()
@@ -167,6 +172,7 @@ public class rlacjfghks95_PlayerController : rlacjfghks95_Combatant
         GameObject shellObject = rlacjfghks95_Managers.Resource.Instantiate("Prefabs/Shell");
         shellObject.transform.SetPositionAndRotation(firePosition, Quaternion.LookRotation(fireDirection, Vector3.up));
         shellObject.GetComponent<rlacjfghks95_ShellController>().Launch(fireDirection, chargeDuration);
+        _fireCooldownRemaining = fireCooldown;
     }
 
     private void StopSwingWeapon()
