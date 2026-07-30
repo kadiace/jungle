@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 
 using UnityEngine;
 
@@ -16,7 +15,6 @@ public class rlacjfghks95_BossController : rlacjfghks95_Combatant
 
     private bool _wasLinkedSamADead;
     private bool _wasLinkedSamBDead;
-    private readonly HashSet<rlacjfghks95_ExplosionController> _targetDamagedExplosions = new();
 
     private void Awake()
     {
@@ -59,13 +57,5 @@ public class rlacjfghks95_BossController : rlacjfghks95_Combatant
 
         if (target != null)
             rlacjfghks95_Managers.Resource.Destroy(target);
-    }
-
-    public void TakeTargetExplosionDamage(rlacjfghks95_ExplosionController explosion, int damageMultiplier)
-    {
-        if (explosion == null || !_targetDamagedExplosions.Add(explosion))
-            return;
-
-        TakeDamage(explosion.Damage * (damageMultiplier - 1));
     }
 }

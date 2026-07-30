@@ -11,14 +11,13 @@ public class rlacjfghks95_ExplosionController : MonoBehaviour
     private const float MaxChargeDuration = 3f;
     private const float MinScale = 6f;
     private const float MaxScale = 12f;
+    private const int WeakTargetDamageMultiplier = 3;
 
     private readonly HashSet<Collider> _affectedColliders = new();
-    private readonly HashSet<rlacjfghks95_Combatant> _damagedCombatants = new();
+    private readonly Dictionary<rlacjfghks95_Combatant, int> _appliedDamageByCombatant = new();
     private float _elapsed;
     private float _targetScale;
     private int _damage;
-
-    public int Damage => _damage;
 
     public void Play(float chargeDuration)
     {
@@ -53,9 +52,7 @@ public class rlacjfghks95_ExplosionController : MonoBehaviour
         if (!_affectedColliders.Add(other))
             return;
 
-        rlacjfghks95_Combatant combatant = other.GetComponentInParent<rlacjfghks95_Combatant>();
-        if (combatant != null && combatant.GetComponent<rlacjfghks95_PlayerController>() == null && _damagedCombatants.Add(combatant))
-            combatant.TakeDamage(_damage);
+        ApplyDamage(other);
 
         if (!other.attachedRigidbody || other.attachedRigidbody.isKinematic)
             return;
@@ -70,5 +67,24 @@ public class rlacjfghks95_ExplosionController : MonoBehaviour
 
         forceDirection.Normalize();
         other.attachedRigidbody.AddForce(forceDirection * _targetScale, ForceMode.VelocityChange);
+    }
+
+    private void ApplyDamage(Collider other)
+    {
+        rlacjfghks95_Combatant combatant = other.GetComponentInParent<rlacjfghks95_Combatant>();
+        if (combatant == null || combatant.GetComponent<rlacjfghks95_PlayerController>() != null)
+            return;
+
+        int damage = _damage;
+        rlacjfghks95_TargetController target = other.GetComponentInParent<rlacjfghks95_TargetController>();
+        if (target != null && target.Boss == combatant)
+            damage *= WeakTargetDamageMultiplier;
+
+        _appliedDamageByCombatant.TryGetValue(combatant, out int appliedDamage);
+        if (appliedDamage >= damage)
+            return;
+
+        combatant.TakeDamage(damage - appliedDamage);
+        _appliedDamageByCombatant[combatant] = damage;
     }
 }
